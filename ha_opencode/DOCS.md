@@ -3,6 +3,15 @@
 Your Home Assistant configuration assistant, powered by OpenCode V2. Use the
 terminal or OpenChamber web workspace with one shared, app-managed backend.
 
+## Fork fix 3.6.1
+
+Stable **3.6.1** carries the pnpm cache fix for issue
+[#260](https://github.com/magnusoverli/opencode/issues/260). Existing history,
+sign-ins and settings are preserved; leftover pnpm caches under
+`<generation>/data/pnpm` are moved to `/data/v2/cache/evicted-pnpm/` before
+validation, and new pnpm stores/global tools go to `/data/v2/cache/pnpm-store`
+and `/data/.pnpm-global`.
+
 ## Upgrading to 3.6.0
 
 Stable **3.6.0** promotes **3.6.0b2**. Finish active requests, take a Home

@@ -86,7 +86,7 @@ test("beta build overrides match the reviewed image pins", () => {
 test("reconciled beta keeps its channel identity and default-off experiments", () => {
   const config = beta("config.yaml");
   assert.match(config, /^slug: "ha_opencode_beta"$/m);
-  assert.match(config, /^image: "ghcr.io\/magnusoverli\/ha_opencode_beta"$/m);
+  assert.match(config, /^image: "ghcr.io\/ivanar\/ha_opencode_beta"$/m);
   assert.match(config, /^  mcp_code_mode: false$/m);
   assert.match(beta("rootfs/opt/opencode-assist/install.py"), /^OWNER = "ha_opencode_beta"$/m);
   assert.match(beta("rootfs/opt/opencode-v2-homeassistant/mcp-startup.js"), /state\.channel !== "beta"/);
