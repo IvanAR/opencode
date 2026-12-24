@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.6.1
+
+- Fix startup blocked by `unsafe_hardlink` / `unsafe_path_type` when pnpm created
+  its store (with hardlinked package files and project symlinks) inside the
+  active V2 generation ([#260](https://github.com/magnusoverli/opencode/issues/260)).
+  Regenerable pnpm caches are moved to `/data/v2/cache/evicted-pnpm/` before
+  validation, and the V2 server now keeps pnpm stores and global tools outside
+  the validated generation (`/data/v2/cache/pnpm-store`, `/data/.pnpm-global`).
+- Build and publish images from the IvanAR fork (`ghcr.io/ivanar/ha_opencode`).
+
 ## 3.6.0
 
 **Back up first, then update the existing stable app in place.** This release promotes **3.6.0b2** with OpenCode CLI/plugin **2.5.1**, OpenChamber **2.10.0** and HAB **1.12.1**. The upgrade from 3.5.4 validates a copy of your history before switching. Stable and beta keep separate data. See the [upgrade and rollback notes](https://github.com/magnusoverli/opencode/blob/v3.6.0/ha_opencode/DOCS.md#upgrading-to-360).
